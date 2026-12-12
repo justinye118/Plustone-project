@@ -60,7 +60,7 @@ header span{margin:0}
 .stage{height:clamp(360px,calc(100svh - 354px),860px);grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
 .stage figure{background:#2c302f;border-radius:10px;min-height:0}
 .stage figure:last-child{background:#171918}
-.caption button,.caption span{background:#1a201ddb;border:1px solid #ffffff42;color:white}
+.caption button,.caption>span{background:#1a201ddb;border:1px solid #ffffff42;color:white}
 .caption button:hover{background:#272822}
 .player>.bar{padding:0 10px;margin:12px 0}
 .bar input{accent-color:#ee8d62;cursor:pointer}
@@ -71,7 +71,7 @@ header span{margin:0}
 #actions.row{display:flex;gap:7px;align-items:center;margin:0 10px 6px;border-top:1px solid #ffffff20;padding-top:10px}
 #actions.row button{font-size:13px;padding:5px 12px;min-height:32px;border-radius:7px}
 #actions.row button.active{color:#ffbd91;background:#ef89551c}
-#actions.row span{color:#a9ada4;font-size:12px;margin-right:10px}
+#actions.row>span{color:#a9ada4;font-size:12px;margin-right:10px}
 #mobileView{display:none}
 dialog{background:#232824}
 @media(max-width:1050px){
@@ -103,7 +103,7 @@ dialog{background:#232824}
  .bar button,#play{font-size:12px;min-width:0;padding:7px 5px}
  #clock{font-size:10px;text-align:center;margin:0}
  #actions.row{flex-wrap:wrap;gap:3px;padding-top:6px;margin:0 2px}
- #actions.row span{display:none}
+ #actions.row>span{display:none}
  #actions.row button{padding:4px 3px;flex:1;font-size:12px}
 }
 @media(max-width:380px){

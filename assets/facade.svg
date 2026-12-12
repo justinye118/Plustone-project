@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#938f82"/><stop offset="1" stop-color="#ede4d4"/></linearGradient>
+ <linearGradient id="sand"><stop stop-color="#e7dcca"/><stop offset=".7" stop-color="#cabca6"/><stop offset="1" stop-color="#b3a591"/></linearGradient>
+ <linearGradient id="wall"><stop stop-color="#afa18d"/><stop offset="1" stop-color="#eee1ce"/></linearGradient>
+ <linearGradient id="fin"><stop stop-color="#685847"/><stop offset=".26" stop-color="#796958"/><stop offset=".29" stop-color="#eedfc6"/><stop offset="1" stop-color="#d9c6aa"/></linearGradient>
+ <pattern id="ribs" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="url(#fin)"/></pattern>
+ <pattern id="joint" width="106" height="83" patternUnits="userSpaceOnUse"><rect width="106" height="83" fill="url(#sand)"/><path d="M0 83V0H106" fill="none" stroke="#514637" stroke-width="1.5"/></pattern>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<rect width="600" height="360" fill="url(#sky)"/>
+<path fill="#34312a" d="M-20 153 379 14 640 110V400H-20Z"/>
+<g transform="matrix(1 -.35 0 1 -20 154)">
+ <path fill="url(#joint)" d="M0 0H399V83H0z"/>
+ <path fill="#191a17" d="M0 85H398V210H0z"/>
+ <path fill="url(#ribs)" d="M102 85h196v170H102z"/>
+ <path fill="#17140d" opacity=".55" d="M103 85H300v13L103 215Z"/>
+ <path fill="url(#wall)" d="M0 85h100v280H0zM300 84h99v280h-99z"/>
+ <path fill="url(#joint)" d="M0 225h399v170H0z"/>
+</g>
+<path fill="#5a5145" d="M379 14 630 106V360H379Z"/>
+<path fill="#342c23" d="m379 98 230 84v126l-230-84Z"/>
+<path fill="#847565" d="M379 98v126l47 17V115Z"/>
+<path fill="#1b1915" d="m426 115 190 70v127l-190-70Z"/>
+<path stroke="#322e28" stroke-width="2" d="m379 239 225 83M379 98l224 82M474 50v82M570 84v84"/>
+<path fill="#11120f" d="M498 141v130l9 3V144ZM568 165v130l9 3V168Z"/>
+<path fill="url(#sand)" d="m-10 301 200-74v133H-10Z"/>
+<path fill="#524739" d="m190 227 172 66v67H190Z"/>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".24" style="mix-blend-mode:multiply"/>
+</svg>

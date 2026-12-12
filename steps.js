@@ -9,7 +9,36 @@ const stepDrawings=[
  ['M4 5h14v30H4zM22 12V5h13v10M22 32v3h5','M35 23a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-2 6 5 6M23 23l3 3 5-6'],
  ['M5 5h5v30H5zM16 10l8-4 9 25-8 4z','M16 5h-4m13 0h10l-4-4m4 4-4 4M14 33h6m-3-3-3 3 3 3']
 ]
-function stepIcon(shape,number,title){
+function stepIcon(shape,number,title,english){
  const [outline,detail]=stepDrawings[shape]
- return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+outline+'"/><path class="detail" d="'+detail+'"/></svg><span><b>0'+(number+1)+'</b>'+title+'</span>'
+ return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+outline+'"/><path class="detail" d="'+detail+'"/></svg><span><b>0'+(number+1)+'</b>'+title+(dual?'<small lang="en">'+english+'</small>':'')+'</span>'
+}
+
+// Keep plain text for native controls, split visual labels into language lines.
+function bilingualLabels(){
+ document.body.classList.toggle('bilingual',dual)
+ if(!dual)return
+ const targets='.editions a,#brand,#full,#railLabel,#watchLabel,#watchInfo,#actions button,#actions>span,.caption button,.caption span,#switch>button,.tools button,.tools .tag,#gesture,#keys,#note,#center,#depth,#movie,#live,#angleA,#play span,#repeat span,#mainTab,#siteTab,.bar #repeat,.bar #next,.bar #play'
+ for(const el of document.querySelectorAll(targets)){
+  const [cn,english]=el.textContent.split('\n')
+  if(!english)continue
+  const pair=document.createElement('span'),sub=document.createElement('small')
+  pair.className='pair';sub.lang='en'
+  sub.textContent=english;pair.append(cn,sub);el.replaceChildren(pair)
+ }
+}
+function renderIntro(heading,description){
+ const title=document.getElementById('title')
+ const translation=document.getElementById('translation')
+ translation.hidden=!dual
+ if(dual){
+  const subtitle=document.createElement('span')
+  subtitle.lang='en';subtitle.textContent=heading
+  title.append(subtitle)
+  translation.textContent=description
+ }
+}
+function progressAt(fraction){
+ const active=document.querySelector('#steps .active')
+ if(active)active.style.setProperty('--fraction',Math.min(1,Math.max(0,fraction)))
 }
