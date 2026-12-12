@@ -1,34 +1,46 @@
-// Short film and step guide share a stream, but keep independent playheads.
+// Serve a single timeline with separate Mandarin and English audio tracks.
 function streamVideo(video,quality,failed){
- const manifest='stream/master.m3u8'
+ const manifest='film/master.m3u8', voice=$('narration')
  let engine,original=false
- const reset=()=>{
+ const url=()=> 'film/HONGYE-PLUSTONE-'+voice.value+'.mp4?v=metal'
+ function loadFile(){
+  const at=video.currentTime,playing=!video.paused,rate=video.playbackRate
+  original=true
   if(engine){engine.destroy();engine=null}
- }
- function originalFile(){
-  if(original)return failed?.()
-  const at=video.currentTime,playing=!video.paused
-  original=true;reset()
-  if(quality)quality.hidden=true
-  video.src='installation-18mm.mp4'
+  quality.hidden=true
+  video.src=url()
+  video.playbackRate=rate
   if(at)video.currentTime=at
   if(playing)video.play().catch(()=>{})
  }
- video.addEventListener('error',()=>{if(!engine)originalFile()})
- if(location.protocol==='file:')originalFile()
- else if(!window.Hls?.isSupported()&&video.canPlayType('application/vnd.apple.mpegurl'))video.src=manifest
+ function choose(){
+  $('filmError').href=url()
+  if(original)return loadFile()
+  if(engine){
+   const n=engine.audioTracks.findIndex(t=>t.lang===voice.value)
+   if(n>=0&&engine.audioTrack!==n)engine.audioTrack=n
+  }else if(video.audioTracks?.length){
+   for(const t of Array.from(video.audioTracks))t.enabled=t.language.startsWith(voice.value)
+  }else if(video.readyState)loadFile()
+ }
+ voice.onchange=choose
+ $('filmError').href=url()
+ video.addEventListener('error',()=>{if(!engine){if(original)failed();else loadFile()}})
+ if(location.protocol==='file:')loadFile()
  else if(window.Hls?.isSupported()){
-  engine=new Hls({maxBufferLength:10,maxMaxBufferLength:16,capLevelToPlayerSize:false,startLevel:1})
-  engine.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)originalFile()})
+  engine=new Hls({maxBufferLength:10,maxMaxBufferLength:16,startLevel:1,audioPreference:{lang:voice.value}})
+  engine.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)loadFile()})
+  engine.on(Hls.Events.AUDIO_TRACKS_UPDATED,choose)
   engine.on(Hls.Events.MANIFEST_PARSED,()=>{
-   if(!quality)return
    quality.hidden=false
    engine.levels.forEach(({height},i)=>quality.add(new Option(height+'p',i)))
    quality.onchange=()=>{if(engine)engine.currentLevel=Number(quality.value)}
   })
   engine.loadSource(manifest);engine.attachMedia(video)
- }else originalFile()
-
+ }else if(video.canPlayType('application/vnd.apple.mpegurl')){
+  video.addEventListener('loadedmetadata',choose,{once:true})
+  video.src=manifest
+ }else loadFile()
 }
 
 function createCinema(){
@@ -162,6 +174,9 @@ function createCinema(){
  }
  return function openFilm(){
   stop()
+  if(loaded&&!dual&&$('narration').value!==(en?'en':'zh')){
+   $('narration').value=en?'en':'zh';$('narration').onchange()
+  }
   $('filmName').textContent=L('安装短片','Installation film')
   $('sceneLabel').textContent=L('章节','Chapters')
   $('filmError').textContent=L('视频加载失败，点击打开原片','Open the original video')
@@ -180,6 +195,7 @@ function createCinema(){
   current=-1;dialog.showModal();document.body.classList.add('watching')
   if(!loaded){
    loaded=true
+   $('narration').value=en?'en':'zh'
    streamVideo(movie,quality,()=>{failed=true;panel.classList.remove('loading');$('filmError').hidden=false;state()})
   }
   volume();fullscreen();update();state();play()
