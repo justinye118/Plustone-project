@@ -1,6 +1,6 @@
 // Serve a single timeline with separate Mandarin and English audio tracks.
 function streamVideo(video,quality,failed){
- const manifest='film/master.m3u8', voice=$('narration')
+ const manifest='film/master.m3u8', voice=$('narration').elements.voice
  let engine,original=false
  const url=()=> 'film/HONGYE-PLUSTONE-'+voice.value+'.mp4?v=metal'
  function loadFile(){
@@ -23,7 +23,7 @@ function streamVideo(video,quality,failed){
    for(const t of Array.from(video.audioTracks))t.enabled=t.language.startsWith(voice.value)
   }else if(video.readyState)loadFile()
  }
- voice.onchange=choose
+ $('narration').onchange=choose
  $('filmError').href=url()
  video.addEventListener('error',()=>{if(!engine){if(original)failed();else loadFile()}})
  if(location.protocol==='file:')loadFile()
@@ -174,8 +174,10 @@ function createCinema(){
  }
  return function openFilm(){
   stop()
-  if(loaded&&!dual&&$('narration').value!==(en?'en':'zh')){
-   $('narration').value=en?'en':'zh';$('narration').onchange()
+  const audio=$('narration'),lang=en?'en':'zh'
+  if((!loaded||!dual)&&audio.elements.voice.value!==lang){
+   audio.elements.voice.value=lang
+   if(loaded)audio.dispatchEvent(new Event('change'))
   }
   $('filmName').textContent=L('安装短片','Installation film')
   $('sceneLabel').textContent=L('章节','Chapters')
@@ -195,7 +197,6 @@ function createCinema(){
   current=-1;dialog.showModal();document.body.classList.add('watching')
   if(!loaded){
    loaded=true
-   $('narration').value=en?'en':'zh'
    streamVideo(movie,quality,()=>{failed=true;panel.classList.remove('loading');$('filmError').hidden=false;state()})
   }
   volume();fullscreen();update();state();play()

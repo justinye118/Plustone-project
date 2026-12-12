@@ -213,14 +213,32 @@ canvas#site{background:url(assets/start-site.jpg) center/contain no-repeat}
 @media(max-width:530px){.signatures>span{font-size:clamp(9px,2.85vw,12px);gap:.36em}.filmHead .signatures>span{font-size:10px}.filmHead #filmName{font-size:11px;padding-left:8px}}
 @media(max-width:375px){.filmHead #filmName{display:none}}
 
-#cinema #narration{margin-left:auto;appearance:auto;background:#30332f;padding:7px 10px;font-size:13px}
-@media(max-width:600px){
- #cinema .filmHead{gap:6px}
- #cinema #filmName{display:none}
- #cinema #filmClose{margin:0}
- #cinema #narration{font-size:11px;padding:6px 2px}
+#narration{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,1fr);flex:none;margin:0 0 0 auto;padding:3px;background:#111413;border:1px solid #ffffff24;border-radius:10px}
+#narration svg{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);color:#ee9066}
+#narration::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:7px;background:#f4ede1;box-shadow:0 1px 5px #0004;z-index:-1}
+#narration:has([value=en]:checked)::before{transform:translateX(100%)}
+#narration label{position:relative;display:grid;place-items:center;cursor:pointer;min-width:78px;height:32px;font:600 13px/1 Arial,sans-serif;color:#bcbeb7}
+#narration input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#narration label:hover{color:#fff}
+#narration input:checked+span{color:#252420}
+#narration label:has(:focus-visible){outline:2px solid #ff975f;outline-offset:2px;border-radius:7px}
+@media(prefers-reduced-motion:no-preference){
+ #narration::before{transition:transform .2s ease}
+ #narration span{transition:color .15s}
 }
-@media(max-width:360px){
+@media(max-width:760px){
+ #cinema .filmHead{gap:8px;padding-inline:10px}
+ #cinema #filmName,#narration svg{display:none}
+ #cinema #filmClose{margin:0}
+ #narration label{min-width:60px;height:34px;font-size:12px}
+}
+@media(max-width:410px){
+ #cinema .filmHead{gap:5px;padding-inline:6px}
+ #narration label{min-width:52px;font-size:11px}
  #cinema .signatures>span{font-size:9px}
- #cinema #filmClose{min-width:28px;width:28px;min-height:28px}
+}
+@media(max-width:350px){
+ #cinema .filmHead{flex-wrap:wrap}
+ #cinema .signatures{width:100%;justify-content:center;padding:5px}
+ #narration{margin-left:0;flex:1}
 }
