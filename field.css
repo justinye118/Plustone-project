@@ -377,3 +377,5 @@ header nav a,header nav a.on{padding-inline:clamp(9px,1vw,17px);white-space:nowr
  .credit a{font-size:10px;padding-inline:2px}
  .credit img{width:30px;height:30px}
 }
+#notice a{color:var(--rust);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){header nav a:nth-child(4){max-width:6em;text-align:center;line-height:1.2}}

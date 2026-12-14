@@ -30,10 +30,10 @@ const cues=[
   25,
   false,
   8,
-  "再取出板缝里的铝合金装饰条，留出操作空间。",
-  "Next, remove the aluminum trim from the joint to make room.",
-  "取出铝合金装饰条",
-  "Remove the aluminum trim"
+  "再取出板缝里的铝合金收口条，留出操作空间。",
+  "Next, remove the aluminum joint trim from the joint to make room.",
+  "取出铝合金收口条",
+  "Remove the aluminum joint trim"
  ],
  [
   3,

@@ -7,14 +7,14 @@
 3|36|40|8|0|先装踢脚线，再装板|Baseboard first|检查踢脚线端部是否就位。|Check the end of the baseboard.
 4|40|46|10|1|扶稳整板|Steady the panel|扶稳板材，慢慢靠近框架。|Steady the panel and bring it up to the frame.
 4|46|51|15|1|先对轨，后调缝|Align first, adjust later|卡扣大致对上铝合金条即可。|Line up the clips roughly with the rails.
-4|51|57|13|0|正向压入|Press straight in|从正面往里压，板边稍后再调齐。|Press straight in. You can fine-tune the edges later.
+4|51|57|13|1|正向压入|Press straight in|从正面往里压，板边稍后再调齐。|Press straight in. You can fine-tune the edges later.
 5|57|63|0|1|隔垫拍紧|Tap through a pad|隔着保护垫，在扣点处轻拍。|Tap gently over the clips through a protective pad.
 5|63|67|12|1|检查扣合|Check the clips|确认每个卡扣都已扣合。|Check that every clip is engaged.
 5|67|72|14|1|扣好后仍可微调|Adjust after engagement|左右微调板材，调整板缝。|Slide the panel sideways to adjust the joint.
 5|72|76|20|1|调匀板缝|Even out the gap|让相邻板材之间的缝宽保持一致。|Keep the gap even between panels.
-5|76|80|21|1|检查板面齐平|Check for flush faces|检查相邻板面是否齐平。|Check that both panel faces are flush.
-6|80|90|cut|1|按需裁切|Cut to fit|安装时，如果有空缺需要补板，先量好空缺尺寸，再把板材裁到合适的大小。|If a gap remains during installation, measure the opening and cut a panel to fit.
+5|76|80|21|1|调整后检查|After adjustment|检查相邻板面是否齐平。|Check that both panel faces are flush.
+6|80|90|cut|1|按需裁切|Cut to fit on site|安装时，如果有空缺需要补板，先量好空缺尺寸，再把板材裁到合适的大小。|If a gap remains during installation, measure the opening and cut a panel to fit.
 6|90|94|32|0|补板就位|Fit the cut panel|把裁好的板装到空缺处，调齐板边。|Fit the cut panel and align its edges.
-7|94|99|29|0|装入铝合金装饰条|Fit the aluminum trim|在两块板之间装上铝合金装饰条。|Fit the aluminum trim strip between the panels.
-7|99|105|34|0|沿缝检查收口|Inspect the finished joint|沿板缝检查装饰条是否平直。|Check that the trim runs straight along the joint.
+7|94|99|29|0|装入铝合金收口条|Fit the aluminum joint trim|在两块板之间装上铝合金收口条。|Fit the aluminum joint trim between the panels.
+7|99|105|34|0|沿缝检查收口|Inspect the finished joint|沿板缝检查收口条是否平直。|Check that the trim runs straight along the joint.
 8|105|111|35|0|整墙检查|Final inspection|所有板材补齐、收口完成后，再检查整面墙的平整度和板缝。|Once all panels and trim are in place, check the entire wall for flatness and even joints.

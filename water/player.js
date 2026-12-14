@@ -2,13 +2,13 @@ const find=s=>document.querySelector(s)
 const query=new URLSearchParams(location.search)
 let language=query.get('lang')||'zh'
 const copy={
- title:['防水对比','water-proof'],macro:['查看水珠特写','See close-up'],
+ title:['表面喷水对比','water-proof'],macro:['查看水珠特写','See close-up'],
  other:['传统板材','Conventional panel'],
- beads:['荷叶效应','Water beads'],wet:['水痕扩散','Water absorption'],
+ beads:['荷叶效应','Water beads'],wet:['水痕扩散','Wet streak'],
  detail:['放大查看 ↗','View detail ↗'],
  note:['现场喷水实拍，仅展示两块样板的表面表现。','The spray test shows the surface response of these two samples only.'],
  left:['喷水后，水在 PLUSTONE 板面凝成一颗颗水珠，边界清晰。','Water gathers into distinct, rounded droplets on the PLUSTONE surface.'],
- right:['水分渗入传统板材表层，湿润区域颜色变深，水痕沿板面向下延伸。','Water soaks into the conventional panel, leaving a darker streak down the surface.'],
+ right:['喷水后，湿润区域颜色变深，水痕沿板面向下延伸。','The conventional panel shows a darker streak down the surface.'],
  play:['播放','Play'],pause:['暂停','Pause'],again:['重播','Replay'],seek:['播放进度','Seek'],
  toRight:['查看传统板材 →','View conventional panel →'],toLeft:['← 查看 PLUSTONE','← View PLUSTONE']
 }

@@ -8,14 +8,14 @@ function siteNav(page, lang, at) {
     document.body.append(credit)
   }
   const mark='<img src="assets/digitwalk.png" width="36" height="36" alt="">'
-  const zh='<a href="https://digitwalk.co/" target="_blank" rel="noopener" lang="zh">'+mark+'数字漫步科技 技术支持</a>'
+  const zh='<a href="https://digitwalk.co/" target="_blank" rel="noopener" lang="zh">'+mark+'数字漫步技术支持</a>'
   const en='<a href="https://digitwalk.io/" target="_blank" rel="noopener" lang="en">'+(lang==='en'?mark:'')+'Powered by DigitWalk</a>'
   credit.innerHTML=lang==='en'?en:lang==='bi'?zh+en:zh
   const links = [
     ['index.html','安装导览','Installation'],
     ['removal.html','拆卸导览','Removal'],
     ['interactive.html','交互演练','Interactive'],
-    ['water.html','防水对比','water-proof'],
+    ['water.html','表面喷水对比','water-proof'],
     ['load.html','承重展示','Load demo']
   ]
   document.querySelector('nav').replaceChildren(...links.map(([path,zh,en])=>{

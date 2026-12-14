@@ -73,3 +73,77 @@ dialog{width:min(92vw,850px);max-height:94dvh;overflow:auto}
  .lenses button{min-height:40px}
  #observation{min-height:3.4em;margin:9px 0 0;font-size:13px}
 }
+.record,.record+.transport{background:#1e211e;color:#faf7ee}
+.record{display:grid;grid-template-columns:42% 1fr;border-radius:14px 14px 0 0;overflow:hidden}
+.record+.transport{border-radius:0 0 14px 14px;border-top:1px solid #ffffff20}
+.recordMedia{position:relative;min-height:480px;background:#121511;cursor:pointer}
+#rig{object-fit:contain}
+#rigPlay{position:absolute;inset:0;margin:auto;color:white;background:#181917a6;width:54px;height:54px;border-radius:50%}
+#rigToggle{background:#f5f1e7;color:#191a17;border-radius:40px;min-width:78px}
+.facts{padding:clamp(18px,3vw,40px);align-self:center;min-width:0}
+.facts small{color:#ffad82;letter-spacing:.06em}
+.facts h2{font-size:clamp(23px,2.6vw,35px);margin:10px 0 24px;line-height:1.22}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-block:1px solid #ffffff35;padding:16px 0}
+.stats strong{display:block;font-size:clamp(17px,1.8vw,24px);font-weight:500;margin-top:6px}
+.facts p,#joint p{line-height:1.7}
+.facts p{color:#deded6;font-size:13px}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:20px}
+.photos button{padding:0;border:0;color:inherit;font-size:12px}
+.photos img{display:block;width:100%;height:68px;object-fit:cover;border-radius:4px;margin-bottom:6px}
+.photos button:hover{color:#ffad82}
+#photo{width:fit-content;max-width:96vw}
+#photo img{display:block;max-width:92vw;max-height:88dvh}
+#photo button{position:absolute;right:10px;top:10px;background:#111b;color:white;font-size:20px}
+@media(max-width:680px){
+.record{grid-template-columns:1fr}
+.recordMedia{min-height:0;height:min(49dvh,108vw)}
+.stats{padding:10px 0}
+.facts h2{margin:6px 0 12px}
+.photos img{height:56px}
+}
+.load [hidden]{display:none!important}
+.load .top{padding-block:clamp(10px,2vh,22px)}
+.studies,.references{display:flex;align-items:center}
+.studies button,.references button{border:0;border-radius:0;padding:9px 16px;color:#6b6a60}
+.studies button:last-child,.references button:last-child{border-left:1px solid #cbc7bb}
+.studies button[aria-pressed=true]{color:var(--rust);font-weight:700}
+.studies button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;margin:0 9px 2px 0}
+.studies button:last-child,.references button:last-child{padding-right:0}
+.references{justify-content:flex-end;margin:10px 0}
+.references button::after{content:"↗";color:var(--rust);margin-left:10px}
+.references button:hover,.studies button:hover{color:var(--rust)}
+#drawing{max-width:min(93vw,780px);color:#272722;background:#f7f5f0}
+#drawing[open]{display:grid;grid-template-columns:48% 1fr;align-items:center}
+#drawing img{width:100%;height:clamp(290px,52vh,540px);object-fit:contain;background:#20221e}
+#drawing div{padding:36px}
+#drawing button{position:absolute;right:12px;top:12px;font-size:20px;border:0;background:#f7f5f0;border-radius:50%;width:40px;height:40px;padding:0}
+#drawing small,#drawing a{color:var(--rust);padding:0;letter-spacing:.06em}
+#drawing p{line-height:1.8;margin-bottom:24px}
+@media(min-width:681px){
+.recordMedia{min-height:clamp(350px,56dvh,620px)}
+.facts{padding:clamp(16px,2.5vh,32px)}
+.facts h2{margin:7px 0 13px;font-size:27px}
+.stats{padding:10px 0}
+.photos{margin-top:12px}
+.photos img{height:clamp(48px,7dvh,78px)}
+.load+.credit{margin-top:0}
+}
+@media(max-width:680px){
+.studies{width:100%;justify-content:center}
+.studies button{flex:1;padding:5px 0}
+#drawing[open]{grid-template-columns:1fr}
+#drawing img{height:38dvh}
+#drawing div{padding:20px}
+.recordMedia{height:min(38dvh,85vw)}
+.facts{padding:12px 15px}
+.facts h2{display:none}
+.facts p{font-size:12px;margin:6px 0}
+.stats{margin-top:6px;padding:6px 0}
+.photos{margin-top:9px}
+.photos img{height:42px}
+}
+.meeting section{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+.meeting section div{border-bottom:1px solid #d8d3c9;padding-bottom:14px}
+.meeting a{display:block;padding:0;color:var(--rust);border:0}
+.meeting section a:first-child{color:inherit;font-size:clamp(15px,2vw,22px);margin-bottom:10px}
+.meeting img{width:100%;height:min(23vh,26vw);object-fit:cover;display:block;border-radius:7px;margin-bottom:12px}

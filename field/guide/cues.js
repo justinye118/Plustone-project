@@ -112,7 +112,7 @@ const cues=[
   51,
   57,
   13,
-  false,
+  true,
   51,
   "从正面往里压，板边稍后再调齐。",
   "Press straight in. You can fine-tune the edges later.",
@@ -176,8 +176,8 @@ const cues=[
   76,
   "检查相邻板面是否齐平。",
   "Check that both panel faces are flush.",
-  "检查板面齐平",
-  "Check for flush faces"
+  "调整后检查",
+  "After adjustment"
  ],
  [
   6,
@@ -189,7 +189,7 @@ const cues=[
   "安装时，如果有空缺需要补板，先量好空缺尺寸，再把板材裁到合适的大小。",
   "If a gap remains during installation, measure the opening and cut a panel to fit.",
   "按需裁切",
-  "Cut to fit"
+  "Cut to fit on site"
  ],
  [
   6,
@@ -210,10 +210,10 @@ const cues=[
   29,
   false,
   94,
-  "在两块板之间装上铝合金装饰条。",
-  "Fit the aluminum trim strip between the panels.",
-  "装入铝合金装饰条",
-  "Fit the aluminum trim"
+  "在两块板之间装上铝合金收口条。",
+  "Fit the aluminum joint trim between the panels.",
+  "装入铝合金收口条",
+  "Fit the aluminum joint trim"
  ],
  [
   7,
@@ -222,7 +222,7 @@ const cues=[
   34,
   false,
   99,
-  "沿板缝检查装饰条是否平直。",
+  "沿板缝检查收口条是否平直。",
   "Check that the trim runs straight along the joint.",
   "沿缝检查收口",
   "Inspect the finished joint"

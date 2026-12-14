@@ -16,7 +16,22 @@
  </div>
 </header>
 <main class="load">
- <div class="top"><div><small id="kind">UHPC　/　LOAD STUDY</small><h1 data-copy="title"></h1></div></div>
+ <div class="top"><div><small id="kind">UHPC　/　LOAD STUDY</small><h1 data-copy="title"></h1></div>
+ <div class="studies" role="group" aria-label="测试项目 / Studies"><button data-copy="test"></button><button data-copy="pail"></button></div></div>
+ <section id="sustained">
+ <article class="record">
+ <div class="recordMedia"><video id="rig" playsinline muted preload="none" poster="assets/test/04-label.jpg"></video><button id="rigPlay">▶</button></div>
+ <div class="facts">
+ <small>01　/　2026.11.09 — 12.13</small>
+ <h2 data-copy="rigTitle"></h2>
+ <div class="stats"><div><small data-copy="goal"></small><strong data-copy="two"></strong></div><div><small data-copy="tracked"></small><strong data-copy="month"></strong></div></div>
+ <p data-copy="basis"></p><p data-copy="timer"></p>
+ <div class="photos"></div>
+ </div></article>
+ <div class="transport"><button id="rigToggle"></button><input id="rigSeek" type="range" min="0" max="34" step=".01" value="0"><time id="rigTime"></time></div>
+ <dialog id="photo"><button aria-label="关闭 Close">×</button><img alt=""></dialog>
+ </section>
+ <section id="suction" hidden>
  <div class="player">
   <div class="study-grid">
    <button id="sampleFilm" aria-label="播放"><video poster="assets/load.jpg" playsinline muted preload="none"></video><span aria-hidden="true">▶</span></button>
@@ -34,5 +49,8 @@
   <div class="transport"><button class="run"></button><input type="range" min="0" max="11.71" value="0" step=".01"><time></time></div>
  </div>
  <p data-copy="note"></p>
+ </section>
+ <div class="references"><button data-copy="joint"></button><button data-copy="fix"></button></div>
+ <dialog id="drawing"><button aria-label="关闭 Close">×</button><img alt=""><div><small></small><h2></h2><p></p><a></a></div></dialog>
 </main>
 <script src="site.js"></script><script src="load.js"></script>

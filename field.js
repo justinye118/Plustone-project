@@ -32,7 +32,7 @@ theater.onclick=toggleCinema
 document.addEventListener('keydown',e=>{
  if(cinema&&e.key==='Escape'&&!document.fullscreenElement&&!document.querySelector('dialog[open],.picker [role=menu]:not([hidden])'))toggleCinema()
 })
-const titles=removal?[['拆踢脚线','Baseboard'],['取装饰条','Trim strip'],['吸盘取板','Suction removal']]:[['轨道调平','Level the rails'],['卡扣定位','Position the clips'],['装踢脚线','Fit the baseboard'],['对轨压扣','Align and press'],['拍紧调缝','Tap and adjust'],['裁切补板','Cut to fit'],['线条收口','Trim strips'],['整墙检查','Final check']]
+const titles=removal?[['拆踢脚线','Baseboard'],['取收口条','Joint trim'],['吸盘取板','Suction removal']]:[['轨道调平','Level the rails'],['卡扣定位','Position the clips'],['装踢脚线','Fit the baseboard'],['对轨压扣','Align and press'],['拍紧调缝','Tap and adjust'],['裁切补板','Cut to fit on site'],['线条收口','Joint trims'],['整墙检查','Final check']]
 const starts=titles.map((_,i)=>cues.find(c=>c[0]===i+1)[1]).concat(cues.at(-1)[2])
 const cutCue=cues.find(c=>c[3]==='cut')
 let lang=q.get('lang')||'zh',en,dual,current=-1,shot=-1,view='both',engine,mode=exercise?1:0,frame,manual=false,drag,ready=false,pending=false
@@ -134,11 +134,28 @@ function update(sec){
  if(ci!==shot){
   shot=ci
   caption.innerHTML='<div>'+one(c[6],c[7])+(dual?'<small>'+c[7]+'</small>':'')+'</div>'
-  if(!removal&&i===7)$('tip').textContent=L('样墙全景','Mock-up overview')
+  if(!removal&&c[1]===51&&view!=='model')$('tip').textContent=L('扣合原理示意','Clip engagement · schematic')
+  else if(!removal&&i===7)$('tip').textContent=L('样墙全景','Mock-up overview')
   else if(c===cutCue)$('tip').textContent=L('切割示意','Cutting schematic')
   else if(view!=='model'||i===5)$('tip').textContent=c[4]?L('原理示意','Schematic'):L('实拍放大','Detail')
   $('site').textContent=view==='both'||view==='right'?L('现场','On site'):''
   $('notice').textContent='Noiz　/　'+L('内部试装 · 示意不代表实际轨向、调节范围或验收结果','Mock-up only. Rail orientation and travel are illustrative.')
+  const notes=removal?{
+   8:['取条后，左右移板留出操作缝隙。此动作未拍摄。','After removing the trim, slide the panels sideways for clearance. This step is not shown.'],
+   24:['本片记录开放样架正面拆板，未记录同板复装。','Front removal on an open rig. Reinstallation was not filmed.']
+  }:{
+   51:['剖面上方为室内侧，下方为墙体侧。向下箭头表示朝墙面压入。','Room above, wall below. The arrow shows pressure toward the wall.'],
+   76:['检查板缝上、中、下三处及相邻板面。限位方式和受力后位移待验证。','Check the top, middle and bottom of the joint. Restraint and movement under load remain unverified.'],
+   80:['裁切前确认余板仍有可固定的位置。','Confirm fixing points will remain on the cut panel.'],
+   94:['如需涂装，先刷漆，再装铝合金收口条。','If painting is required, paint before fitting the aluminum joint trim.']
+  }
+  if(notes[c[1]])$('notice').textContent=L(...notes[c[1]])
+  if(!removal&&c[1]===76){
+   const link=document.createElement('a')
+   link.href='load.html?lang='+lang+'#joint'
+   link.textContent=one('调整后检查 ↗','After adjustment ↗')
+   $('notice').append('　',link)
+  }
   Array.from($('anchors').children).forEach((b,j)=>b.classList.toggle('on',j===ci-cues.findIndex(x=>x[0]===c[0])))
  }
  const seek=$('seek')
@@ -235,12 +252,12 @@ const allPlates=[
  [5,29,32,67,'沿缝微调','Fine-tuning the joint','从上到下观察两块板之间的缝宽变化。','Compare the width of the joint at the top and bottom of the panels.'],
  [6,52,51,105,'样墙整体效果','Finished mock-up','从斜侧面看整面样墙，观察光线在相邻板面上的变化。','Look across the wall at an angle to see how the light falls on adjacent panels.'],
  [7,52,69,30,'踢脚线就位','Baseboard alignment','观察踢脚线背面配件与下方铝合金条的位置。','Compare the fittings on the back with the lower rail.'],
- [8,36,50,99,'线条收口','Metal trim','沿两块板之间的铝合金装饰条查看收口线。','Follow the aluminum trim along the joint.'],
- [9,51,48,80,'裁切补板','Cut to fit','按墙边余量裁切未上墙的板材。','Cut the loose panel to fit the remaining space.'],
- [10,40,71,0,'拆出踢脚线','Remove the baseboard','先抽出踢脚线，再取出竖向铝合金装饰条。','Remove the baseboard before taking out the vertical strip.'],
+ [8,36,50,99,'线条收口','Aluminum joint trim','沿两块板之间的铝合金收口条查看收口线。','Follow the aluminum joint trim along the joint.'],
+ [9,51,48,80,'裁切补板','Cut to fit on site','按墙边余量裁切未上墙的板材。','Cut the loose panel to fit the remaining space.'],
+ [10,40,71,0,'拆出踢脚线','Remove the baseboard','先抽出踢脚线，再取出竖向铝合金收口条。','Remove the baseboard before taking out the vertical strip.'],
  [11,41,68,14,'正面吸盘拆板','Front removal','先用吸盘拉开板面下沿，再拉开上沿。','Release the lower edge first, then the upper edge.']
 ]
-const plates=removal?[allPlates[10],[8,36,50,8,'取装饰条','Remove the trim','沿板缝取出铝合金装饰条。','Remove the aluminum trim from the joint.'],allPlates[11]]:[0,1,7,2,3,4,5,9,8,6].map(i=>allPlates[i])
+const plates=removal?[allPlates[10],[8,36,50,8,'取收口条','Remove the trim','沿板缝取出铝合金收口条。','Remove the aluminum joint trim from the joint.'],allPlates[11]]:[0,1,7,2,3,4,5,9,8,6].map(i=>allPlates[i])
 function gallery(){
  const d=document.querySelector('dialog'),g=$('gallery'),resume=!v.paused
  v.pause()
