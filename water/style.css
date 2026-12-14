@@ -103,15 +103,18 @@ dialog{width:min(92vw,850px);max-height:94dvh;overflow:auto}
 }
 .load [hidden]{display:none!important}
 .load .top{padding-block:clamp(10px,2vh,22px)}
-.studies,.references{display:flex;align-items:center}
-.studies button,.references button{border:0;border-radius:0;padding:9px 16px;color:#6b6a60}
-.studies button:last-child,.references button:last-child{border-left:1px solid #cbc7bb}
+.studies{display:flex;align-items:center}
+.studies button{border:0;border-radius:0;padding:9px 16px;color:#6b6a60}
+.studies button:last-child{border-left:1px solid #cbc7bb}
 .studies button[aria-pressed=true]{color:var(--rust);font-weight:700}
 .studies button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;margin:0 9px 2px 0}
-.studies button:last-child,.references button:last-child{padding-right:0}
-.references{justify-content:flex-end;margin:10px 0}
-.references button::after{content:"↗";color:var(--rust);margin-left:10px}
-.references button:hover,.studies button:hover{color:var(--rust)}
+.studies button:last-child{padding-right:0}
+.references{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.references button{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:8px 14px;background:#343834;color:#faf7ee;border:1px solid #ffffff35;text-align:left}
+.references button::after{content:"↗";font-size:18px;color:#ffad82}
+.references button:hover,.references button:focus-visible{background:#484039;border-color:#ffad82;outline-offset:3px}
+@media(max-width:680px){.references{margin:9px 0}.references button{min-height:44px;padding:6px 10px}}
+.studies button:hover{color:var(--rust)}
 #drawing{max-width:min(93vw,780px);color:#272722;background:#f7f5f0}
 #drawing[open]{display:grid;grid-template-columns:48% 1fr;align-items:center}
 #drawing img{width:100%;height:clamp(290px,52vh,540px);object-fit:contain;background:#20221e}
@@ -147,3 +150,14 @@ dialog{width:min(92vw,850px);max-height:94dvh;overflow:auto}
 .meeting a{display:block;padding:0;color:var(--rust);border:0}
 .meeting section a:first-child{color:inherit;font-size:clamp(15px,2vw,22px);margin-bottom:10px}
 .meeting img{width:100%;height:min(23vh,26vw);object-fit:cover;display:block;border-radius:7px;margin-bottom:12px}
+@media(max-width:680px){
+ #sustained:not([hidden]){display:flex;flex-direction:column;background:#1e211e;border-radius:12px;overflow:hidden;color:#faf7ee}
+ .record{display:contents}
+ .recordMedia{height:min(36dvh,85vw)}
+ .facts{order:2;width:100%}
+ .record+.transport{border-radius:0;border-bottom:1px solid #ffffff20}
+}
+@media(max-width:680px) and (max-height:720px){
+ .recordMedia{height:30dvh}
+ .load .top{padding-block:6px;gap:4px}
+}
