@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="assets/mark.png">
-<link rel="preconnect" href="https://jentoor-1304126918.cos.ap-hongkong.myqcloud.com"><title>HONGYE × PLUSTONE | 防水对比 · water-proof</title>
+<link rel="preconnect" href="https://jentoor-1304126918.cos.ap-hongkong.myqcloud.com"><title>HONGYE × PLUSTONE | 防水效果 · water-proof</title>
 <link rel="stylesheet" href="field.css">
 <link rel="stylesheet" href="water/style.css">
 <body>
@@ -17,7 +17,10 @@
 </header>
 <main>
  <div class="top"><div><small id="kind">MATERIAL STUDY　/　H₂O</small><h1 data-copy="title"></h1></div>
- <button id="macro" data-copy="macro"></button></div>
+ <div class="studies" role="group" aria-label="防水效果 / Water studies">
+  <button data-copy="spray" aria-controls="spray"></button><button data-copy="soak" aria-controls="soak"></button>
+ </div></div>
+ <section id="spray">
  <div class="player">
   <div class="frame">
    <video muted playsinline preload="none"></video>
@@ -26,7 +29,27 @@
   </div>
   <div class="transport"><button class="run"></button><input type="range" min="0" max="5.47" value="0" step=".01"><time></time></div>
  </div>
- <p data-copy="note"></p>
+ <div class="sprayNote"><p data-copy="note"></p><button id="macro" data-copy="macro"></button></div>
+ </section>
+ <section id="soak" hidden>
+  <div class="studyLayout">
+   <div class="specimen">
+    <button class="plate" aria-haspopup="dialog"><img alt="">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+    </button>
+    <div class="plateBar"><small aria-live="polite"></small><button data-move="-1">←</button><button data-move="1">→</button></div>
+   </div>
+   <div class="findings">
+    <small data-copy="material"></small>
+    <h2><strong>6</strong><span><span lang="zh">个月浸水测试</span><span lang="en">Months of water exposure</span></span></h2>
+    <div class="outcome">
+     <p lang="zh">样板未见渗水<span>表面未见开裂、霉斑或起泡。</span></p>
+     <p lang="en">No visible seepage<span>No cracks, mold or blisters were visible on the sample surface.</span></p>
+    </div>
+   </div>
+   <div class="photoIndex"><div><small data-copy="photos"></small><button id="allPhotos" data-copy="expand"></button></div><div class="samples"></div></div>
+  </div>
+ </section>
 </main>
 <dialog aria-labelledby="subject">
  <div class="focus">
@@ -37,5 +60,9 @@
    <button id="swap"></button>
   </div>
  </div>
+</dialog>
+<dialog id="viewer" aria-label="泡水照片 / Soaking photos">
+ <button class="exit" aria-label="关闭 Close">×</button><img alt="">
+ <div class="plateBar"><small aria-live="polite"></small><button data-move="-1">←</button><button data-move="1">→</button></div>
 </dialog>
 <script src="site.js"></script><script src="water/player.js"></script>

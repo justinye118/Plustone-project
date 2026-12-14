@@ -48,6 +48,12 @@ function labels(){
  en=lang==='en';dual=lang==='bi';document.documentElement.lang=en?'en':'zh'
  theaterLabel()
  siteNav(page,lang)
+ const meeting=$('meetingLink')
+ if(meeting){
+  meeting.href='meeting.html?lang='+lang
+  meeting.querySelector('span').textContent=one('会议播放与下载','Meeting & downloads')
+  meeting.title=L('会议播放与英文离线下载','Meeting playback and offline downloads')
+ }
  for(const a of document.querySelectorAll('nav a'))a.onclick=()=>{
   v.pause()
   if(!removal&&/\/(index|interactive)\.html$/.test(a.pathname))a.href=a.href.split('&')[0]+'&at='+v.currentTime.toFixed(2)

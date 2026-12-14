@@ -379,3 +379,21 @@ header nav a,header nav a.on{padding-inline:clamp(9px,1vw,17px);white-space:nowr
 }
 #notice a{color:var(--rust);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:480px){header nav a:nth-child(4){max-width:6em;text-align:center;line-height:1.2}}
+
+/* Keep the meeting shortcut separate from the five guide sections. */
+.guide-head:not(.cinema *){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px}
+.guide-head #views{grid-column:2;grid-row:1}
+#meetingLink{grid-column:3;grid-row:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 14px;background:#262924;color:#faf7ee;font-size:13px;white-space:nowrap}
+#meetingLink svg{width:19px;height:19px;color:#ffaf89}
+#meetingLink:hover{background:var(--rust)}
+#meetingLink:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.cinema #meetingLink{display:none}
+@media(max-width:1120px){
+ .guide-head:not(.cinema *){grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .guide-head #views{grid-column:1/-1;grid-row:2;justify-self:start}
+ #meetingLink{grid-column:2}
+}
+@media(max-width:540px){
+ #meetingLink{font-size:12px;gap:5px;padding:7px 9px;min-height:40px}
+ .guide-head #kind{letter-spacing:.06em;font-size:10px}
+}

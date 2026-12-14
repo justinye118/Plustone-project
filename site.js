@@ -15,7 +15,7 @@ function siteNav(page, lang, at) {
     ['index.html','安装导览','Installation'],
     ['removal.html','拆卸导览','Removal'],
     ['interactive.html','交互演练','Interactive'],
-    ['water.html','表面喷水对比','water-proof'],
+    ['water.html','防水效果','water-proof'],
     ['load.html','承重展示','Load demo']
   ]
   document.querySelector('nav').replaceChildren(...links.map(([path,zh,en])=>{
