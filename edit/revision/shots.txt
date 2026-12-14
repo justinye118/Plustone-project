@@ -1,0 +1,26 @@
+1|0|6|4|1|固定铝合金条|Fasten the rails|把铝合金条固定在龙骨表面。|Fasten the aluminum rails to the face of the framing.
+1|6|12|3|1|安装面调平|Level the rails|调整各条的外表面，使它们处在同一平面。|Adjust the rails so their faces lie in the same plane.
+2|12|19|5|1|金属卡扣已预装|Pre-installed metal clips|金属卡扣已预装在铝合金底板上。|The metal clips come pre-installed on aluminum mounting plates.
+2|19|24|5|0|按背板标准线对位|Follow the guide line|按背板预标的标准线对位，无需逐个测量。|Follow the marked line on the panel back. No need to measure each clip.
+3|24|30|6|0|踢脚线背面|Back of the baseboard|先把配件固定在踢脚线背面。|First, attach the fittings to the back of the baseboard.
+3|30|36|7|0|对准下方铝合金条|Align with the lower rail|对准下方的铝合金条，装好踢脚线。|Line up the baseboard with the lower aluminum rail and secure it.
+3|36|40|8|0|先装踢脚线，再装板|Baseboard first|检查踢脚线端部是否就位。|Check the end of the baseboard.
+4|40|46|10|1|扶稳整板|Steady the panel|扶稳板材，慢慢靠近框架。|Steady the panel and bring it up to the frame.
+4|46|51|15|1|先对轨，后调缝|Align first, adjust later|卡扣大致对上铝合金条即可。|Line up the clips roughly with the rails.
+4|51|57|13|0|正向压入|Press straight in|从正面往里压，板边稍后再调齐。|Press straight in. You can fine-tune the edges later.
+5|57|63|0|1|隔垫拍紧|Tap through a pad|隔着保护垫，在扣点处轻拍。|Tap gently over the clips through a protective pad.
+5|63|67|12|1|检查扣合|Check the clips|确认每个卡扣都已扣合。|Check that every clip is engaged.
+5|67|72|14|1|扣好后仍可微调|Adjust after engagement|左右微调板材，调整板缝。|Slide the panel sideways to adjust the joint.
+5|72|76|20|1|调匀板缝|Even out the gap|让相邻板材之间的缝宽保持一致。|Keep the gap even between panels.
+5|76|80|21|1|检查板面齐平|Check for flush faces|检查相邻板面是否齐平。|Check that both panel faces are flush.
+6|80|84|29|0|板间金属条收口|Fit the metal trim|在两块板之间装上不锈钢收口条。|Fit the stainless steel trim between the panels.
+6|84|91|34|0|沿缝检查收口|Inspect the finished joint|沿板缝检查收口条是否平直。|Check that the trim runs straight along the joint.
+6|91|94|35|0|整墙效果|Finished wall|整面墙安装完成。|The wall is complete.
+7|94|104|cut|1|正常切割即可|Cut as usual|墙边剩余宽度不标准？量好收边尺寸，按需裁切。|An odd gap at the end? Measure the opening and cut the panel to fit on site.
+7|104|107|32|0|窄板就位|Fit the end panel|将裁好的窄板装到墙边。|Fit the cut panel at the edge.
+8|107|111|23|0|先撬松底部踢脚线|Loosen the baseboard|先用工具撬松底部踢脚线。|First, pry the baseboard loose.
+8|111|115|23|0|抽出踢脚线|Slide out the baseboard|把踢脚线抽出来。|Slide the baseboard out.
+8|115|121|25|0|取出金属收口条|Remove the metal trim|再取出板缝里的金属收口条，留出操作空间。|Next, remove the metal trim from the joint to make room.
+8|121|126|27|0|吸盘拉开下沿|Release the lower edge|用吸盘吸住板面下部，从正面拉开下沿。|Use a suction handle to pull the lower edge away from the frame.
+8|126|131|28|0|吸盘拉开上沿|Release the upper edge|再用吸盘拉开板材上沿。|Then use the suction handle to release the upper edge.
+8|131|135|24|0|从正面取板|Remove from the front|扶稳整板，从正面移出。|Support the panel and lift it out from the front.

@@ -1,0 +1,75 @@
+main{max-width:1180px}
+.top{padding:clamp(14px,3vh,34px) 0}
+#macro,#swap{color:var(--rust)}
+.player,dialog{background:#1e211e;color:#faf7ee;overflow:hidden;border-radius:14px;padding:0}
+.frame,.portrait{position:relative;overflow:hidden}
+.frame{height:min(82vw,56vh,650px);display:flex}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;position:relative;text-align:left;border:0;border-radius:0;padding:clamp(12px,2.3vw,36px);background:linear-gradient(#1116,transparent 23%,transparent 50%,#10120ff2);color:white}
+.half+.half{border-left:2px solid #f7f5f0}
+.half b{font:600 clamp(10px,1.1vw,14px) system-ui;letter-spacing:.06em;background:#1b1e1ddb;padding:7px 10px;border-radius:4px}
+.half strong{margin-top:auto;font-size:clamp(17px,2.1vw,29px);font-weight:580;border-left:3px solid #f18e5f;padding-left:12px}
+.half>span{margin:10px 0 0 15px;font-size:13px;color:#ffd7bf;border-bottom:1px solid transparent}
+.half:hover>span,.half:focus-visible>span{border-color:currentColor;color:white}
+.half:focus-visible{outline:2px solid #ff965e;outline-offset:-4px}
+.transport{display:flex;gap:16px;align-items:center;padding:15px 22px}
+.run{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:28px;background:#faf7ee;color:#232622;min-width:105px;height:42px}
+.run:hover{background:#ffd6bd}
+.run svg{width:17px;height:17px;fill:currentColor;stroke:none}
+.transport input{flex:1;min-width:32px;appearance:none;height:24px;background:linear-gradient(to right,#f18e5f var(--pos,0%),#555952 0) center/100% 4px no-repeat;cursor:pointer;accent-color:#f18e5f}
+.transport time{font:13px monospace}
+main p{color:#6a665c;font-size:13px}
+dialog{width:min(92vw,850px);max-height:94dvh;overflow:auto}
+.focus{display:grid;grid-template-columns:min(43dvh,45%) 1fr}
+.portrait{aspect-ratio:9/16}
+.portrait video{width:200%;max-width:none}
+.portrait.right video{transform:translateX(-50%)}
+.notes{align-self:center;padding:44px 7%}
+.exit{position:absolute;right:12px;top:12px;font-size:24px;line-height:1;border-radius:50%;background:#232622bb;padding:6px 10px}
+.notes small,#swap{color:#ffa87a;letter-spacing:.06em}
+.notes h2{font-size:clamp(21px,2vw,30px);margin:12px 0}
+.notes p{line-height:1.7;color:#dddcd4}
+.notes .transport{padding:18px 0 28px}
+#swap{border-color:#69645b}
+@media(max-width:720px){
+ .focus{display:block}
+ .portrait{height:min(53dvh,114vw);margin:auto}
+ .notes{padding:14px 18px}
+ .notes h2,.notes p{margin:6px 0}
+ .transport,.notes .transport{padding:10px;gap:9px}
+ .run{min-width:78px;font-size:12px;padding:5px}
+ .transport time{font-size:11px}
+ .half strong{padding-left:6px}
+ .half>span{margin:7px 0 0 8px;font-size:11px}
+ .half b{letter-spacing:0;padding:5px}
+ #macro{font-size:12px}
+}
+
+.half [lang=en]{margin-left:.6em;font-size:.82em;font-weight:500}
+@media(max-width:720px){
+ .half [lang=en]{display:block;margin:2px 0 0;font-size:.83em}
+ .half b [lang=en]{font-size:10px}
+ .half>span{font-size:10px}
+}
+
+.load{max-width:990px}
+.study-grid{display:grid;grid-template-columns:46% 1fr;align-items:center;background:#252926}
+#sampleFilm{position:relative;overflow:hidden;border:0;border-radius:0;padding:0;background:#151815;aspect-ratio:9/16;height:min(64dvh,660px,70vw);justify-self:center}
+#sampleFilm span{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:56px;height:56px;border:1px solid #fff9;border-radius:50%;background:#141715a8;color:white}
+.study-copy{padding:24px 10% 24px 5%}
+.study-copy small{color:#ffad82;letter-spacing:.14em}
+.study-copy h2{font-size:clamp(24px,3vw,38px);line-height:1.2;font-weight:560;margin:14px 0 26px;text-wrap:balance}
+.lenses{display:flex;border-block:1px solid #ffffff30}
+.lenses button{flex:1;border:0;border-radius:0;min-height:48px;padding:6px;color:#cecfc9}
+.lenses [aria-pressed=true]{background:#ac472c;color:white}
+#observation{font-size:15px;line-height:1.7;color:#deded6;min-height:5.1em}
+@media(prefers-reduced-motion:no-preference){#sampleFilm video{transition:transform .45s ease}}
+@media(max-width:600px){
+ .study-grid{grid-template-columns:1fr}
+ #sampleFilm{height:min(50dvh,109vw)}
+ .study-copy{padding:12px}
+ .study-copy small{display:none}
+ .study-copy h2{font-size:18px;margin:0 0 10px}
+ .lenses button{min-height:40px}
+ #observation{min-height:3.4em;margin:9px 0 0;font-size:13px}
+}

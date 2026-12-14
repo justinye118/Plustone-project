@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://jentoor-1304126918.cos.ap-hongkong.myqcloud.com"><title>HONGYE × PLUSTONE | 防水对比 · water-proof</title>
+<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="water/style.css">
+<body>
+<header>
+ <div class="brand"><img alt="" src="assets/hongye-mark.svg">HONGYE <em>×</em><img alt="" src="assets/mark.png">PLUSTONE</div>
+ <nav></nav>
+ <div id="langControl" class="tabs" role="group" aria-label="Language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+  <button data-lang="zh">中</button><button data-lang="en">EN</button><button data-lang="bi">双语</button>
+ </div>
+</header>
+<main>
+ <div class="top"><div><small id="kind">MATERIAL STUDY　/　H₂O</small><h1 data-copy="title"></h1></div>
+ <button id="macro" data-copy="macro"></button></div>
+ <div class="player">
+  <div class="frame">
+   <video muted playsinline preload="none"></video>
+   <button class="half"><b>01　PLUSTONE</b><strong data-copy="beads"></strong><span data-copy="detail"></span></button>
+   <button class="half"><b data-copy="other"></b><strong data-copy="wet"></strong><span data-copy="detail"></span></button>
+  </div>
+  <div class="transport"><button class="run"></button><input type="range" min="0" max="5.47" value="0" step=".01"><time></time></div>
+ </div>
+ <p data-copy="note"></p>
+</main>
+<dialog aria-labelledby="subject">
+ <div class="focus">
+  <div class="portrait"><video muted playsinline preload="none"></video></div>
+  <div class="notes"><button class="exit" aria-label="关闭 Close">×</button>
+   <small id="sample"></small><h2 id="subject"></h2><p id="explain"></p>
+   <div class="transport"><button class="run"></button><input type="range" min="0" max="5.47" value="0" step=".01"><time></time></div>
+   <button id="swap"></button>
+  </div>
+ </div>
+</dialog>
+<script src="site.js"></script><script src="water/player.js"></script>

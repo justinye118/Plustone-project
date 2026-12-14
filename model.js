@@ -40,6 +40,41 @@ function draw(){
  const dpr=Math.min(2,devicePixelRatio||1)
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H)
+ // Baseboard fittings, alignment and final position, timed to the three site takes.
+ if(step===-2){
+  const fit=ease(.03,.29),turn=ease(.31,.48),seat=ease(.48,.75)
+  A=camera(angle??(.38+.51*turn-.56*seat))
+  B=.14;S=Math.min(W/266,H/156);X=0;Y=112
+  for(const x of [-88,0,88])bar(x-3,53,-9,6,116,5,'#97a6a6','#56666b','#c9dadd')
+  bar(-108,136,-4,216,7,5,'#b0bfc1','#687980','#e8eeee')
+  const z=4+39*(1-seat),y=123+12*(1-turn)
+  for(const x of [-88,0,88]){
+   const h=z-3-16*(1-fit)
+   bar(x-8,y+11,h,16,8,3,'#cb8740','#885428','#ffe5a1')
+   if(t<.37)ring(point(x,y+15,h),8+5*(1-fit))
+   else if(t<.75)line(point(x,139,1),point(x,y+15,h),'#ffc373',2,true)
+  }
+  ctx.save();ctx.globalAlpha=.24+.76*turn
+  bar(-108,y,z,216,32,5,'#e9e2d6','#9a9489','#fff9ee')
+  ctx.restore()
+  if(turn>.5&&seat<.9)arrow(point(0,y+15,z+28),point(0,y+15,z+7))
+  line(point(-117,156,-12),point(116,156,-12),'#a5b2af',1)
+  $('tip').textContent=L('踢脚线示意','Baseboard schematic')
+  return
+ }
+ if(step===-3){
+  const fit=ease(.03,.27),wide=ease(.56,.8)
+  A=camera(angle??(.64-.52*fit+.1*wide));B=.08
+  S=Math.min(W/(141+94*wide),H/(140+96*wide));X=0;Y=86
+  panel(-86,0,0);panel(2,0,0)
+  bar(-86,173,0,172,12,5,'#ccc6bb','#939187','#fff6e4')
+  const z=5+42*(1-fit)
+  if(fit<1)for(const y of [50,86,122])line(point(0,y,4),point(0,y,z),'#f2a251',2,true)
+  bar(-1.9,0,z,3.8,172,1,'#4c5051','#292e30','#a8b6ba')
+  line(point(-1,1,z+1),point(-1,171,z+1),'#bac1be',1)
+  $('tip').textContent=L('收口位置示意','Trim position')
+  return
+ }
  if(step===-1){
  A=camera(angle??(.52-.36*ease(0,1)));B=.105;S=Math.min(W/300,H/250);X=42;Y=86
  for(const j of [2,88,168])bar(-83,j,-8,253,4,3,'#98a5a5','#59646a','#e0e7e3')
@@ -50,8 +85,18 @@ function draw(){
  }
  const yy=172*ease(0,.98)
  line(point(-88,yy,2),point(174,yy,2),'#ffb05b',2)
- $('tip').textContent=L('检查垂直度和连接点标高','Check plumb and fixing heights')
+ $('tip').textContent=L('调整铝合金条共面','Align the rail faces')
  return
+ }
+ if(step===0&&t>=7/12){
+  A=camera(angle??.14);B=.08;X=0;Y=65;S=Math.min(W/205,H/152)
+  bar(-86,9,0,172,112,3,'#a4a5a0','#666966','#d6dcd9')
+  bar(-72,51,3,144,28,3,'#d2d5d3','#646962','#eef0ed')
+  const x=22+24*(1-ease(.59,.87))
+  bar(x-9,45,6,18,40,6,'#b78347','#875d2e','#ffd798')
+  line(point(22,15,13),point(22,114,13),'#ffcf80',2.6,true)
+  $('tip').textContent=L('标准线示意','Guide line schematic')
+  return
  }
  const close=ease(0,.42),finish=ease(.05,.85)
  A=camera(angle??[.7+.25*close,.72,.72+.52*ease(.02,.33)-.83*ease(.68,1),.41-.23*close,.18+.63*ease(.5,.73)-.62*ease(.8,1),.21+.28*finish][step])
@@ -120,7 +165,7 @@ function draw(){
  $('tip').textContent=L('方向示意','Simulation')+'  /  '+(manual?L('拖动板面或点击方向','Drag or tap arrows'):sec<3?L('向左','Left'):sec<9?L('向右','Right'):sec<17?L('合缝','Close gap'):sec<20?L('向前','Out'):sec<22.7?L('向后','In'):L('齐平','Flush'))
  return
  }
- const tips=[L('亮点表示预埋卡扣','Dots mark built-in clips'),L('扶正后，对准轨道','Align with rails'),t<.56?L('正向推压','Press in'):L('卡扣已扣合','Clips engaged'),L('分处拍紧','Tap each area'),L('拖动板块微调','Drag to align'),L('查看三板拼缝','Inspect both joints')]
+ const tips=[L('亮点表示预装金属卡扣','Dots mark built-in clips'),L('扶正后，对准轨道','Align with rails'),t<.56?L('正向推压','Press in'):L('卡扣已扣合','Clips engaged'),L('分处拍紧','Tap each area'),L('拖动板块微调','Drag to align'),L('查看三板拼缝','Inspect both joints')]
  $('tip').textContent=tips[step]
 
 }

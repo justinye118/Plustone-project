@@ -10,7 +10,14 @@ const stepDrawings=[
  ['M5 5h5v30H5zM16 10l8-4 9 25-8 4z','M16 5h-4m13 0h10l-4-4m4 4-4 4M14 33h6m-3-3-3 3 3 3']
 ]
 function stepIcon(shape,number,title,english){
- const [outline,detail]=stepDrawings[shape]
+ const [outline,detail]=[
+  stepDrawings[0],stepDrawings[1],
+  ['M4 5h32v30H4zM4 27h32','M6 31h28M20 11v12m-4-4 4 4 4-4'],
+  stepDrawings[3],stepDrawings[4],
+  ['M4 5h13v30H4zM23 5h13v30H23z','M20 5v30'],
+  ['M4 6h32v28H4z','M24 3v34M16 16l4 4-4 4M32 16l-4 4 4 4'],
+  stepDrawings[7],stepDrawings[6]
+ ][shape]
  return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+outline+'"/><path class="detail" d="'+detail+'"/></svg><span><b>0'+(number+1)+'</b>'+title+(dual?'<small lang="en">'+english+'</small>':'')+'</span>'
 }
 

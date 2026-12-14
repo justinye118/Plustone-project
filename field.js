@@ -1,9 +1,41 @@
 const v=document.querySelector('video'),q=new URLSearchParams(location.search)
-const page=location.pathname.split('/').pop()||'index.html',exercise=page==='interactive.html',cinema=page==='film.html'
-document.body.classList.toggle('film',cinema)
-const titles=[['龙骨检查','Check framing'],['板背预装','Pre-fitted clips'],['扶板对位','Align panel'],['正向压扣','Press in'],['隔垫拍紧','Tap through pad'],['板位微调','Adjust fit'],['验缝与收口','Joints & trim'],['正面拆卸','Front removal']]
+const page=location.pathname.split('/').pop()||'index.html',exercise=page==='interactive.html'
+const removal=page==='removal.html'
+const mediaDir=removal?'field/removal/':'field/guide/'
+document.body.classList.toggle('removal',removal)
+if(location.hash==='#removal'&&!removal)location.replace('removal.html?lang='+encodeURIComponent(q.get('lang')||'zh'))
+let cinema=false
+const theater=document.createElement('button')
+theater.id='theater'
+theater.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 9h18M3 15h18"/></svg><span></span>'
+if(!exercise)document.querySelector('.seek').append(theater)
+function theaterLabel(){
+ const title=cinema?one('退出影院','Exit cinema'):one('影院模式','Cinema mode')
+ theater.title=title
+ theater.setAttribute('aria-label',title)
+ theater.setAttribute('aria-pressed',cinema)
+ theater.lastChild.textContent=title
+}
+function toggleCinema(){
+ cinema=!cinema
+ document.body.classList.toggle('cinema',cinema)
+ theaterLabel()
+ request()
+ const url=new URL(location.href)
+ url.hash=cinema?'video':''
+ history.replaceState(null,'',url)
+ const scroller=document.fullscreenElement||document.querySelector('body.wide')||document.scrollingElement
+ scroller.scrollTop=0
+ if(!cinema)theater.scrollIntoView({block:'nearest'})
+}
+theater.onclick=toggleCinema
+document.addEventListener('keydown',e=>{
+ if(cinema&&e.key==='Escape'&&!document.fullscreenElement&&!document.querySelector('dialog[open],.picker [role=menu]:not([hidden])'))toggleCinema()
+})
+const titles=removal?[['拆踢脚线','Baseboard'],['取装饰条','Trim strip'],['吸盘取板','Suction removal']]:[['轨道调平','Level the rails'],['卡扣定位','Position the clips'],['装踢脚线','Fit the baseboard'],['对轨压扣','Align and press'],['拍紧调缝','Tap and adjust'],['裁切补板','Cut to fit'],['线条收口','Trim strips'],['整墙检查','Final check']]
 const starts=titles.map((_,i)=>cues.find(c=>c[0]===i+1)[1]).concat(cues.at(-1)[2])
-let lang=q.get('lang')||'bi',en,dual,current=-1,shot=-1,view='both',engine,mode=exercise?1:0,frame,manual=false,drag,ready=false,pending=false
+const cutCue=cues.find(c=>c[3]==='cut')
+let lang=q.get('lang')||'zh',en,dual,current=-1,shot=-1,view='both',engine,mode=exercise?1:0,frame,manual=false,drag,ready=false,pending=false
 const L=(z,e)=>en?e:dual?z+' · '+e:z,one=(z,e)=>en?e:z
 const clock=x=>[Math.floor(x/60),Math.floor(x%60)].map(i=>String(i).padStart(2,'0')).join(':')
 const btn=(s,f,on=false)=>{let b=document.createElement('button');b.innerHTML=s;b.onclick=f;b.classList.toggle('on',on);return b}
@@ -14,46 +46,42 @@ for(let x of [.5,.75,1,1.25,1.5])$('speed').add(new Option(x+'×',x))
 $('speed').value='1'
 function labels(){
  en=lang==='en';dual=lang==='bi';document.documentElement.lang=en?'en':'zh'
- document.querySelector('nav').innerHTML=['index.html','interactive.html','film.html'].map((p,i)=>'<a class="'+(p===page?'on':'')+'" href="'+p+'?lang='+lang+'" '+(i===2&&!cinema?'target="_blank"':'')+'>'+[one('安装导览','Installation guide'),one('八步演练','Practice'),one('安装短片 ↗','Film ↗')][i]+'</a>').join('')
- for(const a of document.links)a.onclick=()=>{v.pause();a.href=a.href.split('&')[0]+'&at='+v.currentTime.toFixed(2)}
- $('steps').replaceChildren(...titles.map(([z,e],i)=>btn(stepIcon(i,i,one(z,e),e),()=>go(i))))
+ theaterLabel()
+ siteNav(page,lang)
+ for(const a of document.querySelectorAll('nav a'))a.onclick=()=>{
+  v.pause()
+  if(!removal&&/\/(index|interactive)\.html$/.test(a.pathname))a.href=a.href.split('&')[0]+'&at='+v.currentTime.toFixed(2)
+ }
+
+ document.body.classList.toggle('dual',dual)
+ $('steps').replaceChildren(...titles.map(([z,e],i)=>{
+  const button=btn(stepIcon((removal?[2,5,7]:[0,1,2,3,4,6,5,8])[i],i,one(z,e),e),()=>go(i))
+  button.title=L(z,e)
+  button.setAttribute('aria-label','0'+(i+1)+' '+button.title)
+  return button
+ }))
  select($('mode'),[one('连续播放','Continuous'),one('逐步讲解','Step by step'),one('单步循环','Loop step')],mode)
  $('views').replaceChildren(...[['both','双画面','Compare'],['left','示意 / 细节','Detail'],['right','实拍','Site'],['model','交互模型','Model']].map(([key,z,e])=>btn(one(z,e),()=>change(key),view===key)),btn(one('现场图解','Field notes'),gallery))
+ if(removal)$('views').children[3].hidden=true
  $('prev').title=one('上一步','Previous');$('next').title=one('下一步','Next');$('again').title=one('重播','Replay');$('full').title=one('全屏','Fullscreen')
  $('quality').options[0].text=one('自动','Auto')
+ if(!endcard.hidden)showNext()
  current=shot=-1;update(v.currentTime);state()
 }
 function change(key){
  if(key==='model'&&current===7){key='both'}
  view=key;manual=false;angle=null;dx=dy=dz=0
- $('stage').className=key;cv.hidden=key!=='model';v.style.visibility=cv.hidden?'visible':'hidden';$('lab').hidden=cv.hidden
+ $('stage').className=key
  labels();request()
 }
 function request(){if(!frame&&!cv.hidden)frame=requestAnimationFrame(()=>{frame=0;if(!cv.hidden){highlight(v.currentTime);draw()}})}
-// Entry/exit times are in master seconds. Keep quiet gaps for inspection.
-const highlights=[
- [0,4.6,'先扣上，再调齐','Snap in. Then fine-tune.'],
- [11,17.5,'金属卡扣已预装','Metal clips come pre-installed'],
- [19,24.5,'装卡扣？现场不用钻板','No panel drilling for clips'],
- [25,31,'初装时，板边大致对齐即可','No need to line up edges perfectly'],
- [32,37.6,'先对轨，后调缝','Align the clips. Adjust the gap later.'],
- [38,42.8,'从正面，一压入扣','Press straight in to engage'],
- [47,53.7,'垫一下，轻轻拍紧','Use a pad. Tap gently.'],
- [60,64.5,'扣好了，还能调','Snapped in? Still adjustable.'],
- [64.5,68.9,'左右微调，不用拆板','Slide it without taking it off'],
- [69,75.8,'缝宽了？往旁边推一点','Gap too wide? Nudge it over.'],
- [77,83,'前后调平 · 模拟','In and out · Simulation'],
- [83,88.8,'看三处，查平整','Check top, middle and bottom'],
- [90,95.8,'最后一块，按宽度裁','Cut the last panel to fit'],
- [101,105,'不锈钢条收口','Stainless steel trim'],
- [105,111.8,'接缝条能单独取出','The strip comes out separately'],
- [112,118.8,'吸盘放正面','Grip the front with suction cups'],
- [120,127.6,'从正面拉开板边','Release the edge from the front'],
- [129,134,'不用伸手到墙后','No rear access needed here']
-]
+const highlights=cues.map(c=>[c[1],c[2],c[8],c[9]])
 const keybox=document.createElement('div')
 keybox.id='keybox'
-$('stage').append(keybox)
+const caption=document.createElement('div')
+caption.id='caption'
+$('sub').append(keybox,caption)
+$('sub').after($('lab'))
 let lastMessage=''
 function highlight(sec){
  const item=highlights.find(([a,b])=>sec>=a&&sec<b)
@@ -73,35 +101,44 @@ function highlight(sec){
  }
 }
 
+function cueLabel(c){return L(c[8],c[9])}
 function update(sec){
  const ci=Math.max(0,cues.findLastIndex(c=>c[1]<=sec)),c=cues[ci],i=c[0]-1
  if(i!==current){
   current=i;manual=false;angle=null;dx=dy=dz=0
   if(i===7&&view==='model'){change('both');return}
-  $('kind').textContent='18 MM   /   '+(cinema?'FILM':exercise?'PRACTICE':'FIELD GUIDE')+'   /   0'+(i+1)+' — 08'
+  $('kind').textContent='UHPC   /   '+(removal?'REMOVAL':exercise?'PRACTICE':'INSTALLATION')+'   /   0'+(i+1)+' — 0'+titles.length
   document.querySelector('h1').textContent=L(...titles[i])
   const rail=$('steps')
-  Array.from(rail.children).forEach((b,n)=>b.classList.toggle('on',n===i))
-  if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft+=rail.children[i].getBoundingClientRect().left-rail.getBoundingClientRect().left
-  $('anchors').replaceChildren(...cues.filter(x=>x[0]===c[0]).map(x=>btn(clock(x[1])+'　'+(x[3]>0?'V'+String(x[3]).padStart(2,'0'):one('旧实拍','Archive'))+' · '+(x[4]?'3D':one('局部','Detail')),()=>jump(x[1],true))))
+  Array.from(rail.children).forEach((b,n)=>{
+   b.classList.toggle('on',n===i)
+   b.setAttribute('aria-current',n===i?'step':'false')
+  })
+  if(rail.scrollWidth>rail.clientWidth){
+   const active=rail.children[i]
+   rail.scrollLeft+=active.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-active.offsetWidth)/2
+  }
+  $('anchors').replaceChildren(...cues.filter(x=>x[0]===c[0]).map(x=>btn(clock(x[1])+'　'+cueLabel(x),()=>jump(x[1],true))))
   $('views').children[3].disabled=i===7
-  if(i===5)$('anchors').append(btn(one('试调左右与进深 →','Try lateral & depth →'),()=>{v.pause();change('model');manual=true;dx=12;t=1;request()}))
-  if(i===7)$('anchors').append(btn(one('底条拆出','Base trim'),()=>extra(23)),btn(one('样墙挂载','Load demo'),()=>extra(26)))
-  $('dirs').replaceChildren(...(i===5?['←','→',one('向前','Out'),one('向后','In'),one('调齐','Flush')].map((a,j)=>btn(a,()=>adjust(j))):[]))
-  if(i===5){
+  if(i===4)$('anchors').append(btn(one('试调左右与进深 →','Try lateral & depth →'),()=>{v.pause();if(v.currentTime<67)jump(67,false);change('model');manual=true;dx=12;t=1;request()}))
+
+  $('dirs').replaceChildren(...(i===4?['←','→',one('向前','Out'),one('向后','In'),one('调齐','Flush')].map((a,j)=>btn(a,()=>adjust(j))):[]))
+  if(i===4){
    let depth=document.createElement('input')
    depth.type='range';depth.min=0;depth.max=28;depth.value=0;depth.id='depth';depth.setAttribute('aria-label',one('进深示意','Depth simulation'))
-   depth.oninput=()=>{v.pause();manual=true;t=1;angle=1.15;dz=+depth.value;dx=dy=0;request()}
+   depth.oninput=()=>{v.pause();manual=true;step=4;t=1;angle=1.15;dz=+depth.value;dx=dy=0;request()}
    $('dirs').append(depth)
   }
   $('angles').replaceChildren(...[one('正面','Front'),one('斜视','Oblique'),one('侧面','Side')].map((s,j)=>btn(s,()=>{cameraMove={start:performance.now(),from:A||0};angle=[0,.78,1.34][j];request()})))
  }
  if(ci!==shot){
   shot=ci
-  $('sub').innerHTML='<div>'+one(c[6],c[7])+(dual?'<small>'+c[7]+'</small>':'')+'</div>'
-  if(view!=='model')$('tip').textContent=c[4]?L('原理示意','Schematic'):L('实拍放大','Detail')
+  caption.innerHTML='<div>'+one(c[6],c[7])+(dual?'<small>'+c[7]+'</small>':'')+'</div>'
+  if(!removal&&i===7)$('tip').textContent=L('样墙全景','Mock-up overview')
+  else if(c===cutCue)$('tip').textContent=L('切割示意','Cutting schematic')
+  else if(view!=='model'||i===5)$('tip').textContent=c[4]?L('原理示意','Schematic'):L('实拍放大','Detail')
   $('site').textContent=view==='both'||view==='right'?L('现场','On site'):''
-  $('notice').textContent=(c[5]==null?L('本段配音待录','Voice pending'):'Noiz')+'　 /　'+L('内部试装 · 示意不代表实际轨向、调节范围或验收结果','Mock-up only. Rail orientation and travel are illustrative.')
+  $('notice').textContent='Noiz　/　'+L('内部试装 · 示意不代表实际轨向、调节范围或验收结果','Mock-up only. Rail orientation and travel are illustrative.')
   Array.from($('anchors').children).forEach((b,j)=>b.classList.toggle('on',j===ci-cues.findIndex(x=>x[0]===c[0])))
  }
  const seek=$('seek')
@@ -109,14 +146,26 @@ function update(sec){
  seek.style.setProperty('--progress',100*seek.value/seek.max+'%')
  const timer=document.querySelector('time');if(timer.textContent!==clock(sec))timer.textContent=clock(sec)
  highlight(sec)
- step=i-1;t=manual?1:clamp((sec-starts[i])/(starts[i+1]-starts[i]),0,1)
- const overlay=i===5&&sec>=77&&(view==='both'||view==='left')
+ const model=view==='model'
+ // Split the combined chapters at the actual action boundaries.
+ step=[-1,0,-2,sec<51?1:2,sec<67&&!manual?3:4,5,-3,5][i]
+ const from=step===2?51:step===4?67:starts[i]
+ const end=step===1?51:step===3?67:starts[i+1]
+ t=manual?1:clamp((sec-from)/(end-from),0,1)
+ const overlay=!removal&&(i===2||i===6&&sec<99||i===1&&sec>=19)&&(view==='both'||view==='left')
+ if(overlay&&i===1)$('tip').textContent=L('标准线示意','Guide line schematic')
  cv.classList.toggle('inset',overlay)
- const hide=view!=='model'&&!overlay;if(cv.hidden!==hide)cv.hidden=hide
+ const stage=$('stage')
+ stage.classList.toggle('left',view==='left'||(model&&i===5))
+ const showModel=model&&i!==5
+ if($('lab').hidden===showModel)$('lab').hidden=!showModel
+ v.style.visibility=showModel?'hidden':'visible'
+ if(cv.hidden===(showModel||overlay))cv.hidden=!(showModel||overlay)
  if(!cv.hidden)request()
 
 }
 function adjust(j){
+ step=4
  if(!manual){dx=12;dy=0;dz=0}
 
  v.pause();manual=true;t=1;angle=j===2||j===3?1.15:.38
@@ -125,16 +174,16 @@ function adjust(j){
  if(j===4)dx=dy=dz=0; $('depth').value=dz
  request()
 }
-cv.onpointerdown=e=>{if(current!==5)return;v.pause();manual=true;t=1;cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,dx,dy]}
+cv.onpointerdown=e=>{if(current!==4)return;v.pause();step=4;manual=true;t=1;cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,dx,dy]}
 cv.onpointermove=e=>{if(!drag)return;dx=clamp(drag[2]+(e.clientX-drag[0])/S,-1,32);dy=clamp(drag[3]+(e.clientY-drag[1])/S,-18,18);request()}
 cv.onlostpointercapture=()=>drag=null
-function play(){if(manual)angle=null;manual=false;dx=dy=dz=0;v.play().catch(()=>state())}
+function play(){if(!engine&&!v.src)fallback();if(manual)angle=null;manual=false;dx=dy=dz=0;v.play().catch(()=>state())}
 function jump(sec,run){pending=false;manual=false;v.currentTime=sec;update(sec);run?play():v.pause()}
-function go(i,run=true){jump(starts[(i+8)%8],run)}
+function go(i,run=true){jump(starts[(i+titles.length)%titles.length],run)}
 function tick(){
  if(!v.paused&&!v.seeking&&!dragSeek&&v.readyState>=2){
   let b=starts[current+1]
-  if(mode&&v.currentTime>=b-.018){
+  if(mode&&(mode===2||current<titles.length-1)&&v.currentTime>=b-.018){
    if(mode===2)go(current)
    else{v.pause();v.currentTime=b-.05;pending=true;update(b-.05)}
   }else update(v.currentTime)
@@ -142,10 +191,28 @@ function tick(){
  if(!v.paused)raf=requestAnimationFrame(tick)
 }
 function toggle(){if(!v.paused)v.pause();else if(pending)go(current+1);else play()}
-function state(){$('big').hidden=!v.paused||view==='model'}
+function state(){$('big').hidden=!v.paused||view==='model'||v.ended}
 $('big').onclick=$('play').onclick=toggle
 let raf=0; v.onplay=()=>{state();cancelAnimationFrame(raf);tick()};v.onpause=v.onvolumechange=state
-v.onended=()=>{if(mode===2)go(current);else state()}
+const endcard=document.createElement('div')
+endcard.className='endcard'
+endcard.hidden=true
+$('stage').append(endcard)
+function showNext(){
+ const next=removal?'index.html':'removal.html'
+ const link=document.createElement('a')
+ link.href=next+'?play=1&lang='+encodeURIComponent(lang)+(cinema?'#video':'')
+ const thumb=removal?'guide':'removal'
+ const label=removal?L('观看安装导览','Watch installation'):L('观看拆卸导览','Watch removal')
+ const complete=removal?L('拆卸演示结束','Removal complete'):L('安装演示结束','Installation complete')
+ link.innerHTML='<img alt="" src="field/'+thumb+'/preview.jpg"><span><small>'+complete+'</small><strong>'+label+' ↗</strong><time>'+(removal?'01:51':'00:28')+'</time></span>'
+ endcard.replaceChildren(link,btn('↻　'+L('重播本片','Replay'),()=>jump(0,true)))
+ endcard.hidden=false
+ $('big').hidden=true
+}
+v.onended=()=>{if(mode===2)go(current);else showNext()}
+v.addEventListener('play',()=>endcard.hidden=true)
+v.addEventListener('seeking',()=>{if(!v.ended)endcard.hidden=true})
 v.onseeked=()=>{update(v.currentTime);state()}
 $('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('again').onclick=()=>go(current)
 $('speed').onchange=()=>v.defaultPlaybackRate=v.playbackRate=+$('speed').value
@@ -157,26 +224,25 @@ $('seek').onchange=()=>dragSeek=false
 $('lang').onchange=e=>{lang=e.target.value;labels();if(!dual){$('voice').value=lang;voice()}}
 $('full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else if(document.body.requestFullscreen)await document.body.requestFullscreen();else document.body.classList.toggle('wide')}
 window.onresize=request
-function extra(n){
- v.pause();let d=document.querySelector('dialog'),g=$('gallery')
- const clip=document.createElement('video');clip.controls=true;clip.muted=true;clip.playsInline=true;clip.src='field/v'+n+'.mp4'
- g.replaceChildren(clip,document.createTextNode(n===26?L('样墙挂载演示 · 桶身标注 25 kg，未称量，不代表额定载荷','Bucket marked 25 kg. Unverified weight, not a load rating.'):L('底条拆出 · 独立机位','Base trim removal · separate take')))
- d.showModal();clip.play().catch(()=>{})
-}
 document.querySelector('dialog').onclose=()=>$('gallery').replaceChildren()
 // Photo, detail centre (%), related film cue and field notes.
-const plates=[
- [0,80,53,5,'板背与龙骨','Panel and frame','从侧面看竖向龙骨与板背卡扣的相对位置。','From the side, compare the position of the clip with the vertical framing.'],
- [1,56,77,11,'板背连接细节','Clip detail','沿板背纹理找到金属卡扣，观察它与龙骨的接合位置。','Follow the textured panel back to the clip where it meets the frame.'],
- [2,28,38,25,'扶板靠近框架','Bringing the panel into position','扶稳板材，让板边大致对齐。扣合后还可以微调。','Support the panel and roughly align the edges. Fine adjustments come after engagement.'],
- [3,46,42,38,'侧看板边间隙','Gap at the panel edge','沿蓝色板边向下看，留意板背与竖向龙骨之间的间隙。','Follow the blue edge down to see the gap between the panel and the upright.'],
- [4,40,30,47,'隔垫拍紧','Tapping through a pad','留意锤头和板面之间的保护垫，以及它相对板缝的位置。','Notice the pad between the mallet and the panel, just beside the joint.'],
- [5,29,32,69,'沿缝微调','Fine-tuning the joint','从上到下观察两块板之间的缝宽变化。','Compare the width of the joint at the top and bottom of the panels.'],
- [6,52,51,83,'样墙整体效果','Finished mock-up','从斜侧面看整面样墙，观察光线在相邻板面上的变化。','Look across the wall at an angle to see how the light falls on adjacent panels.']
+const allPlates=[
+ [0,80,53,0,'板背与龙骨','Panel and frame','从侧面看竖向龙骨与板背卡扣的相对位置。','From the side, compare the position of the clip with the vertical framing.'],
+ [1,56,77,12,'板背连接细节','Clip detail','沿板背纹理找到金属卡扣，观察它与龙骨的接合位置。','Follow the textured panel back to the clip where it meets the frame.'],
+ [2,28,38,40,'扶板靠近框架','Bringing the panel into position','扶稳板材，让板边大致对齐。扣合后还可以微调。','Support the panel and roughly align the edges. Fine adjustments come after engagement.'],
+ [3,46,42,51,'侧看板边间隙','Gap at the panel edge','沿蓝色板边向下看，留意板背与竖向龙骨之间的间隙。','Follow the blue edge down to see the gap between the panel and the upright.'],
+ [4,40,30,57,'隔垫拍紧','Tapping through a pad','留意锤头和板面之间的保护垫，以及它相对板缝的位置。','Notice the pad between the mallet and the panel, just beside the joint.'],
+ [5,29,32,67,'沿缝微调','Fine-tuning the joint','从上到下观察两块板之间的缝宽变化。','Compare the width of the joint at the top and bottom of the panels.'],
+ [6,52,51,105,'样墙整体效果','Finished mock-up','从斜侧面看整面样墙，观察光线在相邻板面上的变化。','Look across the wall at an angle to see how the light falls on adjacent panels.'],
+ [7,52,69,30,'踢脚线就位','Baseboard alignment','观察踢脚线背面配件与下方铝合金条的位置。','Compare the fittings on the back with the lower rail.'],
+ [8,36,50,99,'线条收口','Metal trim','沿两块板之间的铝合金装饰条查看收口线。','Follow the aluminum trim along the joint.'],
+ [9,51,48,80,'裁切补板','Cut to fit','按墙边余量裁切未上墙的板材。','Cut the loose panel to fit the remaining space.'],
+ [10,40,71,0,'拆出踢脚线','Remove the baseboard','先抽出踢脚线，再取出竖向铝合金装饰条。','Remove the baseboard before taking out the vertical strip.'],
+ [11,41,68,14,'正面吸盘拆板','Front removal','先用吸盘拉开板面下沿，再拉开上沿。','Release the lower edge first, then the upper edge.']
 ]
+const plates=removal?[allPlates[10],[8,36,50,8,'取装饰条','Remove the trim','沿板缝取出铝合金装饰条。','Remove the aluminum trim from the joint.'],allPlates[11]]:[0,1,7,2,3,4,5,9,8,6].map(i=>allPlates[i])
 function gallery(){
  const d=document.querySelector('dialog'),g=$('gallery'),resume=!v.paused
- const removal=current===7
  v.pause()
  d.classList.add('study')
  d.setAttribute('aria-labelledby','plateTitle')
@@ -211,15 +277,14 @@ function gallery(){
  function show(n){
   index=(n+plates.length)%plates.length
   const [file,x,y,at,z,e,info,translation]=plates[index]
-  const related=removal&&index===1
-  const sec=related?112:at
+  const sec=at
   magnify(false,x,y)
-  pic.src=crop.firstChild.src='assets/site-'+file+'.jpg'
+  for(const img of [pic,crop.firstChild])siteMedia(img,file<7?'assets/site-'+file+'.jpg':'field/r135/site-'+file+'.jpg')
   pic.alt=L(z,e)
   crop.firstChild.style.objectPosition=x+'% '+y+'%'
   crop.firstChild.style.transformOrigin=x+'% '+y+'%'
   get('#plateTitle').innerHTML=pair(z,e)
-  get('.fieldNotes p').innerHTML=related?pair('这里展示板背连接位置。正面吸盘拆卸请看视频。','This view shows the rear connection. The film shows removal with suction cups from the front.'):pair(info,translation)
+  get('.fieldNotes p').innerHTML=pair(info,translation)
   get('.plateNav span').textContent='0'+(index+1)+' / 0'+plates.length
   get('.plateTicks').replaceChildren(...plates.map((p,j)=>{
    const b=btn('',()=>show(j));b.setAttribute('aria-label',L(p[4],p[5]));b.setAttribute('aria-current',index===j);return b
@@ -249,36 +314,81 @@ function gallery(){
   if(resume&&d.returnValue!=='jump')v.play().catch(()=>state())
  },{once:true})
  d.returnValue=''
- show(removal?1:Math.max(0,current))
+ show(removal?current:[0,1,2,3,5,7,8,9][current]??0)
  d.showModal()
 }
 $('close').onclick=()=>document.querySelector('dialog').close()
+// Use a fast-start COS file by default. Keep the same-origin HLS player available.
+const useHls=q.get('stream')==='hls'&&location.protocol!=='file:'
+const net=navigator.connection
+let light=net?.saveData||net?.downlink<2||['slow-2g','2g','3g'].includes(net?.effectiveType)
+function loadFile(){
+ const langCode=$('voice').value
+ const selected=$('quality').value
+ const size=selected==='auto'?(light?'lite':'standard'):selected
+ const standard=mediaDir+langCode+'.mp4'
+ const path=size==='standard'?standard:mediaDir+langCode+'-'+size+'.mp4'
+ const at=v.currentTime, resume=!v.paused
+ siteMedia(v,path,standard)
+ if(at)v.currentTime=at
+ if(resume)play()
+}
+let stallTimer
+function cancelStall(){clearTimeout(stallTimer)}
+v.addEventListener('waiting',()=>{
+ cancelStall()
+ if(useHls||light||v.paused||v.seeking||!v.played.length)return
+ stallTimer=setTimeout(()=>{
+  if(!v.paused&&v.readyState<3&&$('quality').value==='auto'&&v.src.startsWith(cosRoot)){
+   light=true
+   loadFile()
+  }
+ },2500)
+})
+for(const event of ['playing','pause','seeking','emptied'])v.addEventListener(event,cancelStall)
 function fallback(){
  let at=v.currentTime,run=!v.paused
  if(engine)engine.destroy();engine=null;$('quality').hidden=true
- v.src='field/'+$('voice').value+'.mp4';v.currentTime=at;if(run)play()
+ siteMedia(v,mediaDir+$('voice').value+'.mp4');v.currentTime=at;if(run)play()
 }
 function voice(){
+ if(!useHls)return loadFile()
  let code=$('voice').value
  if(engine){const i=engine.audioTracks.findIndex(a=>a.lang===code);if(i>=0)engine.audioTrack=i}
  else if(v.src.includes('m3u8')&&v.audioTracks){for(let a of Array.from(v.audioTracks))a.enabled=a.language.startsWith(code)}
  else fallback()
 }
 $('voice').onchange=voice
-$('quality').add(new Option('Auto','-1'))
-$('quality').onchange=e=>{if(engine)engine.nextLevel=+e.target.value}
-v.addEventListener('loadedmetadata',()=>{if(ready)return;ready=true;let x=location.hash==='#removal'?105:Math.min(starts.at(-1)-.1,Math.max(0,Number(q.get('at'))||0));if(x)jump(x,false);if(exercise&&x<105)change('model')})
+$('quality').add(new Option('Auto',useHls?'-1':'auto'))
+if(!useHls){
+ for(const [value,label] of [['lite','288p'],['standard','384p'],['hd','640p']])
+  $('quality').add(new Option(label,value))
+}
+$('quality').onchange=e=>{if(!useHls)return loadFile();if(engine)engine.nextLevel=+e.target.value}
+v.addEventListener('loadedmetadata',()=>{if(ready)return;ready=true;let x=Math.min(starts.at(-1)-.1,Math.max(0,Number(q.get('at'))||0));if(x)jump(x,false);if(exercise&&x<starts[7])change('model');if(q.get('play')==='1')play()})
 labels()
-if(location.protocol==='file:')fallback()
-else if(window.Hls&&Hls.isSupported()){
+function startStream(){
+ if(v.src)return
+ if(window.Hls&&Hls.isSupported()){
+ $('quality').hidden=false
  engine=new Hls({maxBufferLength:8,maxMaxBufferLength:14,maxBufferSize:6500000,backBufferLength:5,capLevelToPlayerSize:true,startLevel:0,audioPreference:{lang:$('voice').value}})
  engine.on(Hls.Events.MANIFEST_PARSED,()=>{engine.levels.forEach((l,i)=>$('quality').add(new Option(l.height+'p',i)));voice()})
  engine.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)fallback()})
- engine.loadSource('field/master.m3u8');engine.attachMedia(v)
-}else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src='field/master.m3u8';$('quality').hidden=true;v.addEventListener('loadedmetadata',voice,{once:true})}
+ engine.loadSource(mediaDir+'master.m3u8');engine.attachMedia(v)
+}else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=mediaDir+'master.m3u8';$('quality').hidden=true;v.addEventListener('loadedmetadata',voice,{once:true})}
 else fallback()
+}
+$('quality').hidden=useHls
+if(!useHls)loadFile()
+else {
+ const lib=document.createElement('script')
+ lib.src='film/hls.min.js'
+ const timer=setTimeout(startStream,2200)
+ lib.onload=lib.onerror=()=>{clearTimeout(timer);startStream()}
+ document.head.append(lib)
+}
 window.onkeydown=e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1)}
-if(location.hash==='#video'&&!cinema)location.replace('film.html')
+if(location.hash==='#video'&&!exercise)toggleCinema()
 tick()
 
 // Shared controls for the guide, practice and film.
@@ -400,3 +510,7 @@ function installDeck(){
  seek.style.setProperty('--cuts',starts.slice(1,-1).map(t=>'linear-gradient(#202321 0 0) '+100*t/seek.max+'% 50% / 4px 7px no-repeat').join(','))
 }
 installDeck()
+const toolsBar=document.createElement('div')
+toolsBar.className='settings'
+$('full').after(toolsBar)
+toolsBar.append($('modeControl'),$('speedControl'),$('qualityControl'),$('voiceControl'))

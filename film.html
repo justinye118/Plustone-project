@@ -1,15 +1,11 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href=assets/mark.png><title>HONGYE × PLUSTONE | 18 mm</title><link rel=stylesheet href=field.css>
-<body>
-<header><div class=brand><img src=assets/hongye-mark.svg>HONGYE <em>×</em><img src=assets/mark.png>PLUSTONE</div><nav></nav><select id=lang aria-label=Language><option value=zh>中文</option><option value=en>English</option><option value=bi>双语 · Both</option></select></header>
-<main>
-<div class=top><div><small id=kind></small><h1></h1></div><div id=views></div></div>
-<div class=layout><aside id=steps></aside><section>
-<div id=stage><video playsinline preload=metadata poster=field/poster.jpg></video><canvas id=view hidden></canvas><span id=tip></span><span id=site></span><button id=big>▶</button></div>
-<div id=lab hidden><div id=dirs></div><div id=angles></div></div>
-<div id=sub></div>
-<div class=seek><time></time><input id=seek type=range min=0 max=133 step=.01 value=0 aria-label=Seek><time>02:13</time></div>
-<footer><button id=prev>❮</button><button id=play>▶</button><button id=next>❯</button><button id=again>↺</button><select id=mode></select><select id=speed aria-label=Speed></select><button id=mute>♪</button><select id=voice><option value=zh>中文 VO</option><option value=en>EN VO</option></select><select id=quality></select><button id=full>⛶</button></footer>
-</section></div>
-<div id=anchors></div><p id=notice></p>
-<dialog><button id=close>×</button><div id=gallery></div></dialog>
-</main><script src=steps.js></script><script src=field/cues.js></script><script src=model.js></script><script src=film/hls.min.js></script><script src=field.js></script>
+<!doctype html>
+<html lang="zh"><meta charset="utf-8">
+<title>HONGYE × PLUSTONE | 安装导览</title>
+<script>
+const guide = new URL('index.html', location.href)
+guide.search = location.search
+guide.hash = location.hash || '#video'
+location.replace(guide.href)
+</script>
+<a href="index.html#video">安装导览 · Installation guide</a>
+</html>

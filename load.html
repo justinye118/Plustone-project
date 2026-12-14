@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://jentoor-1304126918.cos.ap-hongkong.myqcloud.com"><title>HONGYE × PLUSTONE | 承重展示 · Load demo</title>
+<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="water/style.css">
+<body>
+<header>
+ <div class="brand"><img alt="" src="assets/hongye-mark.svg">HONGYE <em>×</em><img alt="" src="assets/mark.png">PLUSTONE</div>
+ <nav></nav>
+ <div id="langControl" class="tabs" role="group" aria-label="Language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+  <button data-lang="zh">中</button><button data-lang="en">EN</button><button data-lang="bi">双语</button>
+ </div>
+</header>
+<main class="load">
+ <div class="top"><div><small id="kind">UHPC　/　LOAD STUDY</small><h1 data-copy="title"></h1></div></div>
+ <div class="player">
+  <div class="study-grid">
+   <button id="sampleFilm" aria-label="播放"><video poster="assets/load.jpg" playsinline muted preload="none"></video><span aria-hidden="true">▶</span></button>
+   <div class="study-copy">
+    <small data-copy="kicker"></small>
+    <h2 data-copy="heading"></h2>
+    <div class="lenses">
+     <button data-copy="whole"></button>
+     <button data-copy="cup"></button>
+     <button data-copy="bucket"></button>
+    </div>
+    <p aria-live="polite" id="observation"></p>
+   </div>
+  </div>
+  <div class="transport"><button class="run"></button><input type="range" min="0" max="11.71" value="0" step=".01"><time></time></div>
+ </div>
+ <p data-copy="note"></p>
+</main>
+<script src="site.js"></script><script src="load.js"></script>

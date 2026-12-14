@@ -43,7 +43,7 @@ def fit(frame,w,h,k=1):
 def base(j):
  im=Image.new('RGB',(1920,1080),paper);d=ImageDraw.Draw(im)
  signature(im,84,65,28)
- text(d,(1836,65),'18 MM     /     INSTALLATION                                      %02d   /   10'%(j+1),23,ink,2,'rm')
+ text(d,(1836,65),'UHPC     /     INSTALLATION                                      %02d   /   10'%(j+1),23,ink,2,'rm')
  d.line((84,116,1836,116),line,2)
  d.line((84,906,1836,906),line,2)
  text(d,(84,955),zh[j],34,ink,2)
@@ -60,7 +60,7 @@ def make(raw,n):
  if t<2.75 or t>=58.0:
   if t<2.75:
    im.paste(fit(model,988,742,1.04+.045*t),(848,140))
-   text(d,(84,286),'18 mm',112,rust,0)
+   text(d,(84,286),'UHPC',112,rust,0)
    text(d,(84,463),'复合背衬板',84,ink,1)
    text(d,(84,555),'Composite panels',54,ink,0)
    d.line((85,710,85+round(220*min(1,t/1.6)),710),rust,4)
@@ -69,7 +69,7 @@ def make(raw,n):
    im=Image.new('RGB',(1920,1080),paper);d=ImageDraw.Draw(im)
    signature(im,454,495,60)
    d.line((450,612,1470,612),line,2)
-   text(d,(960,692),'18 mm    /    复合背衬板    /    Composite panels',34,ink,0,'mm')
+   text(d,(960,692),'UHPC    /    复合背衬板    /    Composite panels',34,ink,0,'mm')
    if t<58.55:im=Image.blend(last,im,(t-58)/.55)
   return im
  # Site evidence alternates with sectional details at each operation.
